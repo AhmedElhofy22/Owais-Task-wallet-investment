@@ -25,6 +25,23 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./src/assets/fonts/LamaSans-Bold.ttf",
+            "./src/assets/fonts/LamaSans-ExtraBold.ttf",
+            "./src/assets/fonts/LamaSans-ExtraLight.ttf",
+            "./src/assets/fonts/LamaSans-Light.ttf",
+            "./src/assets/fonts/LamaSans-Medium.ttf",
+            "./src/assets/fonts/LamaSans-Regular.ttf",
+            "./src/assets/fonts/LamaSans-SemiBold.ttf",
+            "./src/assets/fonts/LamaSans-Thin.ttf"
+          ]
+        }
+      ]
+    ]
   }
 }
