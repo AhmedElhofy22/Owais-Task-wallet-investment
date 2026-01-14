@@ -1,8 +1,9 @@
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import AppNavigation from "@/app/navigation/AppNavigation";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -27,14 +28,16 @@ export default function App() {
   if (!loaded && !error) {
     return null;
   }
-  return <Text style={{ fontFamily: "ExtraBold" }}>Hello World</Text>;
+  return (
+    <View style={styles.container}>
+      <StatusBar style="auto" />
+      <AppNavigation />
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
   },
 });
