@@ -7,6 +7,6 @@ export const colors = {
   black: "#000000",
   title: "#282828",
   subtitle: "#5B5959",
-  primaryGradient: ["#555E6D", "#436867", "#327361", "#207D5C"],
+  primaryGradient: ["#555E6D", "#436867", "#327361", "#207D5C"] as const,
   red: "#C20D0D",
 };
