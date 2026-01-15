@@ -7,6 +7,7 @@ import { RootStackParamList, TabParamList } from "@/interfaces/navigation";
 import Home from "@/screens/Home";
 import Wallet from "@/screens/Wallet";
 import OpportunityDetail from "@/screens/OpportunityDetail";
+import Header from "@/components/core/Header/Header";
 import Feather from "@expo/vector-icons/Feather";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { colors } from "@/constants/colors";
@@ -35,6 +36,14 @@ const AppTabs = () => {
             <Ionicons name="wallet-outline" size={size} color={color} />
           ),
           tabBarActiveTintColor: colors.primary,
+          headerShown: true,
+          header: (props) => (
+            <Header
+              {...(props as any)}
+              options={{ ...props.options, title: "Wallet" }}
+            />
+          ),
+          title: "Wallet",
         }}
       />
     </Tab.Navigator>
@@ -49,6 +58,11 @@ export default function AppNavigation() {
         <Stack.Screen
           name={ROUTES.OPPORTUNITY_DETAIL}
           component={OpportunityDetail}
+          options={{
+            headerShown: true,
+            header: (props) => <Header {...props} />,
+            title: "Opportunity Details",
+          }}
         />
       </Stack.Navigator>
     </NavigationContainer>
