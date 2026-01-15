@@ -13,6 +13,7 @@ import {
 import Container from "@/components/core/Container/Container";
 import BalanceSummary from "@/features/home/components/BalanceSummary";
 import InvestmentOpportunitiesList from "./components/InvestmentOpportunitiesList";
+import { useWalletStore } from "@/store/useWalletStore";
 import { styles } from "./HomeFeature.styles";
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
@@ -30,21 +31,21 @@ const MOCK_OPPORTUNITIES: InvestmentOpportunity[] = [
     name: "Technology Growth Fund",
     expectedReturn: 15,
     durationMonths: 36,
-    minimumInvestment: 5000,
+    minimumInvestment: 1000,
   },
   {
     id: "3",
     name: "Sustainable Energy Fund",
     expectedReturn: 10,
     durationMonths: 18,
-    minimumInvestment: 2000,
+    minimumInvestment: 1000,
   },
 ];
 
 const HomeFeature = () => {
   const navigation = useNavigation<NavigationProp>();
-  const availableBalance = 8500;
-  const investedBalance = 12000;
+  const availableBalance = useWalletStore((state) => state.availableBalance);
+  const investedBalance = useWalletStore((state) => state.investedBalance);
 
   const handleOpportunityPress = (opportunity: InvestmentOpportunity) => {
     navigation.navigate(ROUTES.OPPORTUNITY_DETAIL, { opportunity });

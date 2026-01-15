@@ -5,61 +5,22 @@ import { colors } from "@/constants/colors";
 import Container from "@/components/core/Container/Container";
 import BalanceSummary from "@/features/home/components/BalanceSummary";
 import TransactionCard from "./components/TransactionCard";
+import { useWalletStore } from "@/store/useWalletStore";
 import { styles } from "./WalletFeature.styles";
 import { Transaction, TransactionType } from "./types";
 
 export type { Transaction, TransactionType };
 
-const MOCK_TRANSACTIONS: Transaction[] = [
-  {
-    id: "1",
-    type: "DEPOSIT",
-    amount: 5000,
-    date: dayjs().toDate(),
-  },
-  {
-    id: "2",
-    type: "INVEST",
-    amount: 3000,
-    date: dayjs().subtract(1, "day").toDate(),
-  },
-  {
-    id: "3",
-    type: "DEPOSIT",
-    amount: 2000,
-    date: dayjs().subtract(2, "days").toDate(),
-  },
-  {
-    id: "4",
-    type: "INVEST",
-    amount: 1500,
-    date: dayjs().subtract(3, "days").toDate(),
-  },
-  {
-    id: "5",
-    type: "DEPOSIT",
-    amount: 10000,
-    date: dayjs().subtract(4, "days").toDate(),
-  },
-];
-
 const WalletFeature = () => {
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const availableBalance = 8500.0;
-  const investedBalance = 12000.0;
+  const availableBalance = useWalletStore((state) => state.availableBalance);
+  const investedBalance = useWalletStore((state) => state.investedBalance);
+  const transactions = useWalletStore((state) => state.transactions);
 
   useEffect(() => {
     const fetchTransactions = async () => {
       setLoading(true);
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      const sortedTransactions = [...MOCK_TRANSACTIONS].sort((a, b) => {
-        const dateA = dayjs(a.date);
-        const dateB = dayjs(b.date);
-        return dateB.valueOf() - dateA.valueOf();
-      });
-      setTransactions(sortedTransactions);
       setLoading(false);
     };
 
@@ -93,13 +54,19 @@ const WalletFeature = () => {
       return renderLoadingState();
     }
 
-    if (transactions.length === 0) {
+    const sortedTransactions = [...transactions].sort((a, b) => {
+      const dateA = dayjs(a.date);
+      const dateB = dayjs(b.date);
+      return dateB.valueOf() - dateA.valueOf();
+    });
+
+    if (sortedTransactions.length === 0) {
       return renderEmptyState();
     }
 
     return (
       <FlatList
-        data={transactions}
+        data={sortedTransactions}
         renderItem={renderTransaction}
         keyExtractor={keyExtractor}
         scrollEnabled={false}

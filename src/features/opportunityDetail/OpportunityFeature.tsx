@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text } from "react-native";
+import { View, Text, Alert } from "react-native";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RouteProp } from "@react-navigation/native";
@@ -7,6 +7,7 @@ import { RootStackParamList } from "@/interfaces/navigation";
 import Container from "@/components/core/Container/Container";
 import Button from "@/components/core/Button/Button";
 import { formatCurrency } from "@/utils";
+import { useWalletStore } from "@/store/useWalletStore";
 import DetailRow from "./components/DetailRow";
 import DetailsCard from "./components/DetailsCard";
 import Section from "./components/Section";
@@ -23,10 +24,22 @@ const OpportunityFeature = () => {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<OpportunityDetailRouteProp>();
   const { opportunity } = route.params;
+  const invest = useWalletStore((state) => state.invest);
 
   const handleInvest = () => {
-    console.log("Invest:", opportunity.minimumInvestment);
-    navigation.goBack();
+    const investmentAmount = opportunity.minimumInvestment;
+    const result = invest(investmentAmount);
+
+    if (result.success) {
+      navigation.goBack();
+    } else {
+      Alert.alert(
+        "Insufficient Balance",
+        result.error ||
+          "You do not have sufficient balance to make this investment.",
+        [{ text: "OK" }]
+      );
+    }
   };
 
   return (
